@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.DS_Store
+.env
+.env.*
+data/
+build/
+dist/
+*.local.json
+*.parquet
+*.safetensors
+*.mp4
+*.mov

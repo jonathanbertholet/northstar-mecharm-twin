@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lerobot-robot-mecharm-twin"
+version = "0.1.0"
+description = "Northstar MechArm270 apple-picking digital twin in MuJoCo"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "imageio-ffmpeg>=0.6,<0.7",
+    "mujoco==4.1.0",
+    "numpy>=2,<3",
+    "pillow>=11",
+]
+
+[project.optional-dependencies]
+training = ["gymnasium>=1,<2"]
+replay = ["pyarrow>=18"]
+policy = [
+    "av>=15,<16",
+    "lerobot[core-scripts] @ git+https://github.com/huggingface/lerobot.git@30da8e687a6dfc617fcd94afc367ac7071c376ce",
+    "torch==2.11.0",
+    "torchvision==0.26.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["simulation/mecharm"]
+include = ["mecharm_twin*", "lerobot_robot_mecharm_twin*"]
+
+[tool.setuptools.package-data]
+mecharm_twin = [
+    "*.json",
+    "harvest_assets/*.png",
+    "harvest_assets/*.obj",
+    "robot_assets/*.urdf",
+    "robot_assets/meshes/*.dae",
+]
+
+[tool.uv]
+environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+]
